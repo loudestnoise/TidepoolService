@@ -203,7 +203,12 @@ public final class TidepoolService: Service, TAPIObserver, ObservableObject {
             case .fetched(let dataSetId):
                 return dataSetId
             case .inProgress(let task):
-                return try await task.value
+                do {
+                    return try await task.value
+                } catch {
+                    dataSetIdCacheStatus = nil
+                    throw error
+                }
             }
         }
 
@@ -212,9 +217,14 @@ public final class TidepoolService: Service, TAPIObserver, ObservableObject {
         }
 
         dataSetIdCacheStatus = .inProgress(task)
-        let dataSetId = try await task.value
-        dataSetIdCacheStatus = .fetched(dataSetId)
-        return dataSetId
+        do {
+            let dataSetId = try await task.value
+            dataSetIdCacheStatus = .fetched(dataSetId)
+            return dataSetId
+        } catch {
+            dataSetIdCacheStatus = nil
+            throw error
+        }
     }
 
     private func fetchDataSetId() async throws -> String {
