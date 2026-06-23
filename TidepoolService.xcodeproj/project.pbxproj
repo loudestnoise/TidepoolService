@@ -1338,9 +1338,9 @@
 /* Begin XCRemoteSwiftPackageReference section */
 		C124239B2A58771A00EAC89E /* XCRemoteSwiftPackageReference "TidepoolKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/tidepool-org/TidepoolKit";
+			repositoryURL = "https://github.com/loudestnoise/TidepoolKit";
 			requirement = {
-				branch = dev;
+				branch = fix/refresh-token-expiration;
 				kind = branch;
 			};
 		};
