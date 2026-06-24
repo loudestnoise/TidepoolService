@@ -1340,7 +1340,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/loudestnoise/TidepoolKit";
 			requirement = {
-				branch = fix/refresh-token-expiration;
+				branch = fix/refresh-token-expiration-v2;
 				kind = branch;
 			};
 		};
